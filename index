@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prácticas de Computación Gráfica 3D</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    background: #111;
+    color: white;
+}
+
+#menu {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+}
+
+button {
+    display: block;
+    margin-bottom: 5px;
+    padding: 8px;
+    cursor: pointer;
+    border: none;
+    background: #333;
+    color: white;
+}
+
+button:hover {
+    background: #555;
+}
+
+#info {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+    <button onclick="modoTraslacion()">1. Traslación</button>
+    <button onclick="modoRotacion()">2. Rotación</button>
+    <button onclick="modoInteractivo()">3. Interactivo</button>
+</div>
+
+<div id="info"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+let scene, camera, renderer, cube;
+let modo = 1;
+
+// INICIALIZAR
+init();
+animate();
+
+function init() {
+    scene = new THREE.Scene();
+
+    camera = new THREE.PerspectiveCamera(
+        75, window.innerWidth/window.innerHeight, 0.1, 1000
+    );
+    camera.position.z = 5;
+
+    renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const geometry = new THREE.BoxGeometry();
+    const material = new THREE.MeshNormalMaterial();
+    cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+}
+
+// VARIABLES
+let velocidad = 0.05;
+let limite = 3;
+let moveSpeed = 0.2;
+let rotateSpeed = 0.05;
+let scaleSpeed = 0.1;
+
+// MODOS
+function modoTraslacion() {
+    modo = 1;
+    cube.position.set(0,0,0);
+    cube.rotation.set(0,0,0);
+    cube.scale.set(1,1,1);
+    document.getElementById("info").innerHTML = "Modo: Traslación automática en eje X";
+}
+
+function modoRotacion() {
+    modo = 2;
+    cube.position.set(0,0,0);
+    cube.rotation.set(0,0,0);
+    cube.scale.set(1,1,1);
+    document.getElementById("info").innerHTML = "Modo: Rotación en eje X y Y";
+}
+
+function modoInteractivo() {
+    modo = 3;
+    cube.position.set(0,0,0);
+    cube.rotation.set(0,0,0);
+    cube.scale.set(1,1,1);
+    document.getElementById("info").innerHTML =
+        "Modo Interactivo:\nFlechas: mover | A/D: rotar | W/S: escalar";
+}
+
+// CONTROLES
+document.addEventListener("keydown", (event) => {
+
+    if (modo !== 3) return;
+
+    switch(event.key) {
+        case "ArrowUp": cube.position.y += moveSpeed; break;
+        case "ArrowDown": cube.position.y -= moveSpeed; break;
+        case "ArrowLeft": cube.position.x -= moveSpeed; break;
+        case "ArrowRight": cube.position.x += moveSpeed; break;
+
+        case "a": case "A":
+            cube.rotation.y -= rotateSpeed;
+            break;
+        case "d": case "D":
+            cube.rotation.y += rotateSpeed;
+            break;
+
+        case "w": case "W":
+            cube.scale.x += scaleSpeed;
+            cube.scale.y += scaleSpeed;
+            cube.scale.z += scaleSpeed;
+            break;
+
+        case "s": case "S":
+            cube.scale.x -= scaleSpeed;
+            cube.scale.y -= scaleSpeed;
+            cube.scale.z -= scaleSpeed;
+            break;
+    }
+});
+
+// ANIMACIÓN
+function animate() {
+    requestAnimationFrame(animate);
+
+    if (modo === 1) {
+        cube.position.x += velocidad;
+        if (cube.position.x > limite || cube.position.x < -limite) {
+            velocidad *= -1;
+        }
+    }
+
+    if (modo === 2) {
+        cube.rotation.x += 0.02;
+        cube.rotation.y += 0.02;
+    }
+
+    renderer.render(scene, camera);
+}
+
+// RESPONSIVE
+window.addEventListener("resize", () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+});
+
+</script>
+
+</body>
+</html>
