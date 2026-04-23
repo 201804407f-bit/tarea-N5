@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rotación 3D de un Cubo</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #0d0d0d;
+        }
+        h1 {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Rotación de un Cubo en los ejes X y Y</h1>
+
+<!-- Librería Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+    // 1. Crear escena
+    const scene = new THREE.Scene();
+
+    // 2. Crear cámara
+    const camera = new THREE.PerspectiveCamera(
+        75, window.innerWidth / window.innerHeight, 0.1, 1000
+    );
+
+    // 3. Renderizador
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // 4. Crear cubo
+    const geometry = new THREE.BoxGeometry();
+    const material = new THREE.MeshBasicMaterial({
+        color: 0x00aaff,
+        wireframe: false
+    });
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+
+    // 5. Posición de cámara
+    camera.position.z = 5;
+
+    // 6. Animación
+    function animate() {
+        requestAnimationFrame(animate);
+
+        // Rotación en eje X
+        cube.rotation.x += 0.02;
+
+        // Rotación en eje Y
+        cube.rotation.y += 0.02;
+
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Ajuste responsive
+    window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+    });
+
+</script>
+
+</body>
+</html>

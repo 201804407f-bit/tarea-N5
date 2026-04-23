@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Animación 3D - Traslación en eje X</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #111;
+        }
+        h1 {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Traslación de un Cubo en el eje X</h1>
+
+<!-- Librería Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+    // 1. Crear escena
+    const scene = new THREE.Scene();
+
+    // 2. Crear cámara
+    const camera = new THREE.PerspectiveCamera(
+        75, window.innerWidth / window.innerHeight, 0.1, 1000
+    );
+
+    // 3. Crear renderizador
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // 4. Crear cubo
+    const geometry = new THREE.BoxGeometry();
+    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: false });
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+
+    // 5. Posicionar cámara
+    camera.position.z = 5;
+
+    // Variables de movimiento
+    let velocidad = 0.05;
+    let limite = 3;
+
+    // 6. Animación
+    function animate() {
+        requestAnimationFrame(animate);
+
+        // Movimiento en eje X (traslación)
+        cube.position.x += velocidad;
+
+        // Cambiar dirección al llegar al límite
+        if (cube.position.x > limite || cube.position.x < -limite) {
+            velocidad *= -1;
+        }
+
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Ajuste al redimensionar ventana
+    window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+    });
+
+</script>
+
+</body>
+</html>

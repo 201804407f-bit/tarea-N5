@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Transformaciones 3D Interactivas</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #121212;
+        }
+        .info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-family: Arial;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="info">
+    <b>CONTROLES:</b><br>
+    Movimiento: ← ↑ → ↓<br>
+    Rotación: A / D<br>
+    Escala: W (agrandar) / S (reducir)
+</div>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+    // ESCENA
+    const scene = new THREE.Scene();
+
+    // CÁMARA
+    const camera = new THREE.PerspectiveCamera(
+        75, window.innerWidth / window.innerHeight, 0.1, 1000
+    );
+    camera.position.z = 5;
+
+    // RENDER
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // OBJETO (CUBO)
+    const geometry = new THREE.BoxGeometry();
+    const material = new THREE.MeshNormalMaterial();
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+
+    // VARIABLES
+    let moveSpeed = 0.1;
+    let rotateSpeed = 0.05;
+    let scaleSpeed = 0.1;
+
+    // CONTROLES DE TECLADO
+    document.addEventListener('keydown', (event) => {
+
+        switch(event.key) {
+
+            // TRASLACIÓN
+            case "ArrowUp":
+                cube.position.y += moveSpeed;
+                break;
+            case "ArrowDown":
+                cube.position.y -= moveSpeed;
+                break;
+            case "ArrowLeft":
+                cube.position.x -= moveSpeed;
+                break;
+            case "ArrowRight":
+                cube.position.x += moveSpeed;
+                break;
+
+            // ROTACIÓN
+            case "a":
+            case "A":
+                cube.rotation.y -= rotateSpeed;
+                break;
+            case "d":
+            case "D":
+                cube.rotation.y += rotateSpeed;
+                break;
+
+            // ESCALADO
+            case "w":
+            case "W":
+                cube.scale.x += scaleSpeed;
+                cube.scale.y += scaleSpeed;
+                cube.scale.z += scaleSpeed;
+                break;
+            case "s":
+            case "S":
+                cube.scale.x -= scaleSpeed;
+                cube.scale.y -= scaleSpeed;
+                cube.scale.z -= scaleSpeed;
+                break;
+        }
+    });
+
+    // ANIMACIÓN
+    function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // RESPONSIVE
+    window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+    });
+
+</script>
+
+</body>
+</html>
