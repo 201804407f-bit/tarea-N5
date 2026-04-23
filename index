@@ -77,24 +77,24 @@
 <div class="container">
     
     <div class="card">
-        <a href="tarea1.html">📁 Tarea 1</a>
-        <p>Animación / Proyecto 1</p>
+        <a href="ejemplo13d.html">📁 Tarea 1</a>
+        <p>ejemplo 1 1</p>
     </div>
 
     <div class="card">
-        <a href="tarea2.html">📁 Tarea 2</a>
-        <p>Transformaciones 2D / 3D</p>
+        <a href="ejemplo23d.html">📁 Tarea 2</a>
+        <p>ejemplo 2</p>
     </div>
 
     <div class="card">
-        <a href="tarea3.html">📁 Tarea 3</a>
-        <p>Proyecto Interactivo</p>
+        <a href="ejemplo33d.html">📁 Tarea 3</a>
+        <p>ejemplo 3</p>
     </div>
 
 </div>
 
 <footer>
-    © 2026 - Programación Web
+    © 2026 - Computacion Grafica
 </footer>
 
 </body>
